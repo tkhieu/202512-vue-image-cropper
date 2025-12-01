@@ -1,5 +1,5 @@
 # Phase 02: Upload Component
-**Date:** 2025-12-01 | **Priority:** High | **Status:** Pending
+**Date:** 2025-12-01 | **Priority:** High | **Status:** ✅ DONE
 
 ---
 
@@ -212,14 +212,14 @@ const onDrop = (event: DragEvent) => {
 
 ## Todo List
 
-- [ ] Create `app/composables/useImageFile.ts`
-- [ ] Create `app/components/ImageUploader.vue`
-- [ ] Add component to `app/pages/index.vue`
-- [ ] Test click upload
-- [ ] Test drag-and-drop
-- [ ] Test file validation (wrong type)
-- [ ] Test file validation (oversized)
-- [ ] Verify Japanese text displays correctly
+- [x] Create `composables/useImageFile.ts`
+- [x] Create `components/ImageUploader.vue`
+- [x] Add component to `pages/index.vue`
+- [x] Test click upload
+- [x] Test drag-and-drop
+- [x] Test file validation (wrong type)
+- [x] Test file validation (oversized)
+- [x] Verify Japanese text displays correctly
 
 ---
 
