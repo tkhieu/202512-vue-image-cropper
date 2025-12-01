@@ -6,12 +6,10 @@
       <p class="text-purple-200">画像をアップロードして、お好みの画角にクロップ</p>
     </header>
 
-    <!-- Main Content (components added in later phases) -->
+    <!-- Main Content -->
     <main class="max-w-4xl mx-auto space-y-8">
-      <!-- ImageUploader placeholder -->
-      <div class="text-center text-purple-200 py-12 border-2 border-dashed border-purple-400/50 rounded-xl bg-purple-900/20">
-        ImageUploader component (Phase 02)
-      </div>
+      <!-- ImageUploader -->
+      <ImageUploader @file-selected="onFileSelected" />
 
       <!-- ImageGallery placeholder -->
       <div class="text-center text-purple-200 py-8">
@@ -22,3 +20,14 @@
     <!-- CropperModal placeholder (Phase 03) -->
   </div>
 </template>
+
+<script setup lang="ts">
+// State for selected image (will be used in Phase 03 for CropperModal)
+const selectedImage = ref<{ file: File; dataUrl: string } | null>(null)
+
+const onFileSelected = (file: File, dataUrl: string) => {
+  selectedImage.value = { file, dataUrl }
+  // TODO: Open CropperModal in Phase 03
+  console.log('Image selected:', file.name, 'Size:', Math.round(file.size / 1024), 'KB')
+}
+</script>
