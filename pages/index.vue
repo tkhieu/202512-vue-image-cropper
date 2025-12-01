@@ -17,17 +17,43 @@
       </div>
     </main>
 
-    <!-- CropperModal placeholder (Phase 03) -->
+    <!-- CropperModal -->
+    <CropperModal
+      :is-open="isCropperOpen"
+      :image-src="selectedImage?.dataUrl || ''"
+      @close="closeCropper"
+      @save="onCropSave"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-// State for selected image (will be used in Phase 03 for CropperModal)
+// State for selected image
 const selectedImage = ref<{ file: File; dataUrl: string } | null>(null)
+const isCropperOpen = ref(false)
+
+// Cropped images storage (will be used in Phase 04)
+const croppedImages = ref<Array<{ dataUrl: string; aspectRatio: string; timestamp: number }>>([])
 
 const onFileSelected = (file: File, dataUrl: string) => {
   selectedImage.value = { file, dataUrl }
-  // TODO: Open CropperModal in Phase 03
-  console.log('Image selected:', file.name, 'Size:', Math.round(file.size / 1024), 'KB')
+  isCropperOpen.value = true
+}
+
+const closeCropper = () => {
+  isCropperOpen.value = false
+}
+
+const onCropSave = (dataUrl: string, aspectRatio: string) => {
+  // Add cropped image to list
+  croppedImages.value.unshift({
+    dataUrl,
+    aspectRatio,
+    timestamp: Date.now()
+  })
+
+  // Close modal
+  isCropperOpen.value = false
+  selectedImage.value = null
 }
 </script>

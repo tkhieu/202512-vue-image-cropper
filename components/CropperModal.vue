@@ -1,0 +1,218 @@
+<template>
+  <Teleport to="body">
+    <Transition name="modal">
+      <div v-if="isOpen" class="modal-overlay" @click.self="$emit('close')">
+        <div class="modal-content">
+          <!-- Header -->
+          <header class="modal-header">
+            <h2 class="text-xl font-bold text-white">画像をクロップ</h2>
+            <button @click="$emit('close')" class="close-btn">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </header>
+
+          <!-- Aspect Ratio Selector -->
+          <div class="aspect-selector">
+            <button
+              v-for="ar in aspectRatios"
+              :key="ar.label"
+              :class="['aspect-btn', { active: selectedRatio === ar.ratio }]"
+              @click="selectedRatio = ar.ratio"
+            >
+              <!-- Square Icon 1:1 -->
+              <svg v-if="ar.icon === 'square'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16" rx="2" stroke-width="2" />
+              </svg>
+              <!-- Landscape Icon 4:3 -->
+              <svg v-else-if="ar.icon === 'landscape'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="2" y="6" width="20" height="12" rx="2" stroke-width="2" />
+              </svg>
+              <!-- Portrait Icon 3:4 -->
+              <svg v-else-if="ar.icon === 'portrait'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="6" y="2" width="12" height="20" rx="2" stroke-width="2" />
+              </svg>
+              <!-- Widescreen Icon 16:9 -->
+              <svg v-else-if="ar.icon === 'widescreen'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="1" y="7" width="22" height="10" rx="2" stroke-width="2" />
+              </svg>
+              <!-- Phone Icon 9:16 -->
+              <svg v-else-if="ar.icon === 'phone'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="7" y="1" width="10" height="22" rx="2" stroke-width="2" />
+                <circle cx="12" cy="20" r="1" fill="currentColor" />
+              </svg>
+              <span class="text-sm">{{ ar.label }}</span>
+            </button>
+          </div>
+
+          <!-- Cropper -->
+          <div class="cropper-container">
+            <ClientOnly>
+              <Cropper
+                ref="cropperRef"
+                :src="imageSrc"
+                :stencil-props="stencilProps"
+                default-boundaries="fit"
+                class="cropper"
+                background-class="cropper-background"
+              />
+            </ClientOnly>
+          </div>
+
+          <!-- Footer -->
+          <footer class="modal-footer">
+            <button @click="$emit('close')" class="btn-cancel">
+              キャンセル
+            </button>
+            <button @click="handleSave" class="btn-save">
+              保存
+            </button>
+          </footer>
+        </div>
+      </div>
+    </Transition>
+  </Teleport>
+</template>
+
+<script setup lang="ts">
+import { Cropper } from 'vue-advanced-cropper'
+import 'vue-advanced-cropper/dist/style.css'
+
+interface Props {
+  isOpen: boolean
+  imageSrc: string
+}
+
+const props = defineProps<Props>()
+
+const emit = defineEmits<{
+  close: []
+  save: [dataUrl: string, aspectRatio: string]
+}>()
+
+// Aspect ratio options
+const aspectRatios = [
+  { label: '1:1', ratio: 1, icon: 'square' },
+  { label: '4:3', ratio: 4/3, icon: 'landscape' },
+  { label: '3:4', ratio: 3/4, icon: 'portrait' },
+  { label: '16:9', ratio: 16/9, icon: 'widescreen' },
+  { label: '9:16', ratio: 9/16, icon: 'phone' },
+]
+
+const selectedRatio = ref(1) // Default 1:1
+const cropperRef = ref<InstanceType<typeof Cropper> | null>(null)
+
+const stencilProps = computed(() => ({
+  aspectRatio: selectedRatio.value,
+  handlers: {},
+  movable: true,
+  resizable: true,
+  grid: true,
+}))
+
+// Get current ratio label
+const getCurrentLabel = () => {
+  return aspectRatios.find(ar => ar.ratio === selectedRatio.value)?.label || '1:1'
+}
+
+// Save handler
+const handleSave = () => {
+  const result = cropperRef.value?.getResult()
+  if (result?.canvas) {
+    const dataUrl = result.canvas.toDataURL('image/jpeg', 0.9)
+    emit('save', dataUrl, getCurrentLabel())
+  }
+}
+
+// Reset ratio when modal opens and cleanup cropper ref when closing
+watch(() => props.isOpen, (isOpen) => {
+  if (isOpen) {
+    selectedRatio.value = 1 // Reset to 1:1
+  } else {
+    // Cleanup cropper instance to prevent memory leaks
+    cropperRef.value = null
+  }
+})
+
+// Additional cleanup on unmount
+onUnmounted(() => {
+  cropperRef.value = null
+})
+</script>
+
+<style scoped>
+.modal-overlay {
+  @apply fixed inset-0 z-50 bg-black/80 backdrop-blur-sm;
+  @apply flex items-center justify-center p-4;
+}
+
+.modal-content {
+  @apply bg-gray-900 rounded-2xl w-full max-w-2xl max-h-[90vh];
+  @apply flex flex-col overflow-hidden;
+}
+
+.modal-header {
+  @apply flex items-center justify-between p-4 border-b border-gray-700;
+}
+
+.close-btn {
+  @apply text-gray-400 hover:text-white transition-colors;
+}
+
+.aspect-selector {
+  @apply flex gap-2 p-4 overflow-x-auto justify-center;
+}
+
+.aspect-btn {
+  @apply flex flex-col items-center gap-1 px-4 py-2 rounded-lg;
+  @apply bg-gray-800 text-gray-300 transition-all;
+  @apply hover:bg-purple-900/50;
+}
+
+.aspect-btn.active {
+  @apply bg-purple-600 text-white;
+}
+
+.cropper-container {
+  @apply flex-1 min-h-[300px] p-4 bg-gray-950;
+}
+
+.cropper {
+  @apply w-full h-full max-h-[50vh];
+}
+
+.modal-footer {
+  @apply flex justify-end gap-3 p-4 border-t border-gray-700;
+}
+
+.btn-cancel {
+  @apply px-6 py-2 rounded-lg text-gray-300;
+  @apply hover:bg-gray-800 transition-colors;
+}
+
+.btn-save {
+  @apply px-6 py-2 rounded-lg bg-purple-600 text-white;
+  @apply hover:bg-purple-500 transition-colors;
+}
+
+/* Modal transition */
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+/* Cropper grid overlay */
+:deep(.vue-advanced-cropper__stencil) {
+  @apply border-2 border-white/50;
+}
+
+:deep(.vue-simple-handler) {
+  @apply bg-white border-2 border-purple-500;
+}
+</style>
