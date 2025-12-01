@@ -1,0 +1,8 @@
+/* Vue Advanced Cropper styles */
+@import 'vue-advanced-cropper/dist/style.css';
+
+/* Custom global styles */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #a855f7 0%, #581c87 50%, #1e1b4b 100%);
+}

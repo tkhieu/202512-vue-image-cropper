@@ -1,0 +1,26 @@
+{
+  "name": "nuxt-image-cropper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "nuxt": "3.8.2",
+    "vue": "3.3.13",
+    "vue-router": "4.2.5",
+    "vue-advanced-cropper": "^2.8.9"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "6.9.5",
+    "tailwindcss": "3.3.6",
+    "typescript": "5.3.2"
+  },
+  "overrides": {
+    "@vue-macros/common": "1.10.0"
+  }
+}
