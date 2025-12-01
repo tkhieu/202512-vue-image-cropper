@@ -1,4 +1,5 @@
 export default defineNuxtConfig({
+  // @ts-expect-error compatibilityDate is a Nitro option not typed in Nuxt 3.8.2
   compatibilityDate: '2024-04-03',
   devtools: { enabled: true },
   modules: ['@nuxtjs/tailwindcss'],

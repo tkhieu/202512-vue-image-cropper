@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "nuxt": "3.8.2",
+    "ufo": "^1.6.1",
     "vue": "3.3.13",
     "vue-advanced-cropper": "^2.8.9",
     "vue-router": "4.2.5"

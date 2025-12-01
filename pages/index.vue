@@ -11,10 +11,8 @@
       <!-- ImageUploader -->
       <ImageUploader @file-selected="onFileSelected" />
 
-      <!-- ImageGallery placeholder -->
-      <div class="text-center text-purple-200 py-8">
-        ImageGallery component (Phase 04)
-      </div>
+      <!-- ImageGallery -->
+      <ImageGallery />
     </main>
 
     <!-- CropperModal -->
@@ -28,12 +26,12 @@
 </template>
 
 <script setup lang="ts">
+// Use composable for cropped images persistence
+const { addImage } = useCroppedImages()
+
 // State for selected image
 const selectedImage = ref<{ file: File; dataUrl: string } | null>(null)
 const isCropperOpen = ref(false)
-
-// Cropped images storage (will be used in Phase 04)
-const croppedImages = ref<Array<{ dataUrl: string; aspectRatio: string; timestamp: number }>>([])
 
 const onFileSelected = (file: File, dataUrl: string) => {
   selectedImage.value = { file, dataUrl }
@@ -45,12 +43,8 @@ const closeCropper = () => {
 }
 
 const onCropSave = (dataUrl: string, aspectRatio: string) => {
-  // Add cropped image to list
-  croppedImages.value.unshift({
-    dataUrl,
-    aspectRatio,
-    timestamp: Date.now()
-  })
+  // Add cropped image via composable (auto-saves to localStorage)
+  addImage(dataUrl, aspectRatio)
 
   // Close modal
   isCropperOpen.value = false
