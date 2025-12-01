@@ -42,6 +42,11 @@
                 <rect x="7" y="1" width="10" height="22" rx="2" stroke-width="2" />
                 <circle cx="12" cy="20" r="1" fill="currentColor" />
               </svg>
+              <!-- Free Icon (expand arrows) -->
+              <svg v-else-if="ar.icon === 'free'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
               <span class="text-sm">{{ ar.label }}</span>
             </button>
           </div>
@@ -91,21 +96,29 @@ const emit = defineEmits<{
   save: [dataUrl: string, aspectRatio: string]
 }>()
 
-// Aspect ratio options
-const aspectRatios = [
+// Aspect ratio options (null = free mode)
+const aspectRatios: { label: string; ratio: number | null; icon: string }[] = [
   { label: '1:1', ratio: 1, icon: 'square' },
   { label: '4:3', ratio: 4/3, icon: 'landscape' },
   { label: '3:4', ratio: 3/4, icon: 'portrait' },
   { label: '16:9', ratio: 16/9, icon: 'widescreen' },
   { label: '9:16', ratio: 9/16, icon: 'phone' },
+  { label: '自由', ratio: null, icon: 'free' },
 ]
 
-const selectedRatio = ref(1) // Default 1:1
+const selectedRatio = ref<number | null>(1) // Default 1:1, null = free
 const cropperRef = ref<InstanceType<typeof Cropper> | null>(null)
 
 const stencilProps = computed(() => ({
-  aspectRatio: selectedRatio.value,
-  handlers: {},
+  aspectRatio: selectedRatio.value ?? undefined, // null → undefined for free mode
+  handlers: {
+    default: 'handler',
+			hover: 'handler--hover',
+			eastNorth: 'handler--east-north',
+			westNorth: 'handler--west-north',
+			westSouth: 'handler--west-south',
+			eastSouth: 'handler--east-south',
+  },
   movable: true,
   resizable: true,
   grid: true,
@@ -113,6 +126,7 @@ const stencilProps = computed(() => ({
 
 // Get current ratio label
 const getCurrentLabel = () => {
+  if (selectedRatio.value === null) return '自由'
   return aspectRatios.find(ar => ar.ratio === selectedRatio.value)?.label || '1:1'
 }
 

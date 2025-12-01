@@ -25,9 +25,10 @@ const isValidDataUrl = (url: string): boolean => {
   return validPrefixes.some(prefix => url.startsWith(prefix))
 }
 
-// Validate aspect ratio format
+// Validate aspect ratio format (accepts "自由" for free mode)
 const isValidAspectRatio = (ratio: string): boolean => {
   if (typeof ratio !== 'string') return false
+  if (ratio === '自由') return true // Allow free aspect ratio
   return /^\d+:\d+$/.test(ratio) && ratio.length <= 10
 }
 
