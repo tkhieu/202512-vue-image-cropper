@@ -10,6 +10,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "cropperjs": "^1.6.2",
     "nuxt": "3.8.2",
     "ufo": "^1.6.1",
     "vue": "3.3.13",

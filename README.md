@@ -4,6 +4,7 @@ A Japanese image cropper application built with Nuxt 3, featuring a beautiful pu
 
 ## Features
 
+- **Dual Cropper Libraries** - Compare vue-advanced-cropper (default) vs CropperJS implementations
 - **Drag & Drop Upload** - Click or drag-drop images to upload (JPEG, PNG, WebP, GIF up to 10MB)
 - **5 Aspect Ratios** - Preset ratios: 1:1, 4:3, 3:4, 16:9, 9:16
 - **Interactive Cropping** - Drag, resize, and preview with 3x3 grid overlay
@@ -16,7 +17,7 @@ A Japanese image cropper application built with Nuxt 3, featuring a beautiful pu
 
 - **Framework:** Nuxt 3.8.2 + TypeScript
 - **Styling:** TailwindCSS (purple theme)
-- **Cropper:** vue-advanced-cropper v2
+- **Croppers:** vue-advanced-cropper v2 (default) + CropperJS v1.6.2 (POC)
 - **State:** useState composables
 - **Storage:** localStorage
 
@@ -24,16 +25,18 @@ A Japanese image cropper application built with Nuxt 3, featuring a beautiful pu
 
 ```
 ├── components/
-│   ├── ImageUploader.vue    # Drag/drop upload zone
-│   ├── CropperModal.vue     # Cropping modal with aspect ratios
-│   └── ImageGallery.vue     # Gallery with thumbnails
+│   ├── ImageUploader.vue           # Drag/drop upload zone
+│   ├── CropperModal.vue            # vue-advanced-cropper modal
+│   ├── CropperModalCropperJs.vue   # CropperJS modal (POC)
+│   └── ImageGallery.vue            # Gallery with thumbnails
 ├── composables/
-│   ├── useCroppedImages.ts  # State management + localStorage
-│   └── useImageFile.ts      # File validation utilities
+│   ├── useCroppedImages.ts         # State management + localStorage
+│   └── useImageFile.ts             # File validation utilities
 ├── pages/
-│   └── index.vue            # Main page controller
+│   ├── index.vue                   # vue-advanced-cropper page
+│   └── cropperjs.vue               # CropperJS POC page
 └── assets/css/
-    └── main.css             # Global styles
+    └── main.css                    # Global styles
 ```
 
 ## Setup
@@ -51,6 +54,13 @@ Start the development server on `http://localhost:3000`:
 ```bash
 pnpm dev
 ```
+
+## Routes
+
+- `/` - vue-advanced-cropper implementation (primary)
+- `/cropperjs` - CropperJS v1.6.2 implementation (POC for comparison)
+
+Both implementations share the same gallery and storage backend, allowing side-by-side testing.
 
 ## Production
 

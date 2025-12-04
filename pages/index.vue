@@ -2,8 +2,11 @@
   <div class="min-h-screen p-4 md:p-8">
     <!-- Header -->
     <header class="text-center mb-8">
-      <h1 class="text-3xl font-bold text-white mb-2">画像クロッパー</h1>
+      <h1 class="text-3xl font-bold text-white mb-2">画像クロッパー (vue-advanced-cropper)</h1>
       <p class="text-purple-200">画像をアップロードして、お好みの画角にクロップ</p>
+      <p class="text-purple-300 text-sm mt-2">
+        <NuxtLink to="/cropperjs" class="underline hover:text-white">→ CropperJS 版へ</NuxtLink>
+      </p>
     </header>
 
     <!-- Main Content -->
