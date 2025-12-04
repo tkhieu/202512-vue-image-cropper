@@ -11,6 +11,9 @@ importers:
 
   .:
     dependencies:
+      cropperjs:
+        specifier: ^1.6.2
+        version: 1.6.2
       nuxt:
         specifier: 3.8.2
         version: 3.8.2(@parcel/watcher@2.5.1)(@types/node@24.10.1)(magicast@0.5.1)(rollup@4.53.3)(terser@5.44.1)(typescript@5.3.2)(vite@4.5.14(@types/node@24.10.1)(terser@5.44.1))
@@ -1412,6 +1415,9 @@ packages:
   cronstrue@2.59.0:
     resolution: {integrity: sha512-YKGmAy84hKH+hHIIER07VCAHf9u0Ldelx1uU6EBxsRPDXIA1m5fsKmJfyC3xBhw6cVC/1i83VdbL4PvepTrt8A==}
     hasBin: true
+
+  cropperjs@1.6.2:
+    resolution: {integrity: sha512-nhymn9GdnV3CqiEHJVai54TULFAE3VshJTXSqSJKa8yXAKyBKDWdhHarnlIPrshJ0WMFTGuFvG02YjLXfPiuOA==}
 
   cross-spawn@7.0.6:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
@@ -5445,6 +5451,8 @@ snapshots:
   croner@9.1.0: {}
 
   cronstrue@2.59.0: {}
+
+  cropperjs@1.6.2: {}
 
   cross-spawn@7.0.6:
     dependencies:
